@@ -1,0 +1,597 @@
+<!DOCTYPE html><html lang="kn"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ರಾಜ್ ನೆಟ್ ಸೆಂಟರ್ — ದೈನಂದಿನ &amp; ವಾರದ ಪರೀಕ್ಷಾ ಪೋರ್ಟಲ್</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0c66ad9ed3c2c8f7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#006763',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#00837D',
+        'light-on-primary-container': '#F3FFFD',
+        'light-secondary': '#37608F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A1C9FE',
+        'light-on-secondary-container': '#2A5483',
+        'light-tertiary': '#914724',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#AF5F3A',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FAF9',
+        'light-on-background': '#171D1C',
+        'light-surface': '#F6FAF9',
+        'light-surface-dim': '#D6DBDA',
+        'light-surface-bright': '#F6FAF9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5F3',
+        'light-surface-container': '#EAEFED',
+        'light-surface-container-high': '#E4E9E8',
+        'light-surface-container-highest': '#DFE3E2',
+        'light-on-surface': '#171D1C',
+        'light-surface-variant': '#D8E5E3',
+        'light-on-surface-variant': '#3D4948',
+        'light-outline': '#6D7A78',
+        'light-outline-variant': '#BCC9C7',
+        'light-inverse-surface': '#2C3131',
+        'light-inverse-on-surface': '#EDF2F0',
+        'light-inverse-primary': '#6CD8D1',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#6CD8D1',
+        'dark-on-primary': '#003734',
+        'dark-primary-container': '#29A19A',
+        'dark-on-primary-container': '#001C1A',
+        'dark-secondary': '#A1C9FE',
+        'dark-on-secondary': '#00325A',
+        'dark-secondary-container': '#1B4876',
+        'dark-on-secondary-container': '#90B8EC',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#D17A53',
+        'dark-on-tertiary-container': '#310D00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1414',
+        'dark-on-background': '#DFE3E2',
+        'dark-surface': '#0F1414',
+        'dark-surface-dim': '#0F1414',
+        'dark-surface-bright': '#353A39',
+        'dark-surface-container-lowest': '#0A0F0F',
+        'dark-surface-container-low': '#171D1C',
+        'dark-surface-container': '#1B2120',
+        'dark-surface-container-high': '#262B2A',
+        'dark-surface-container-highest': '#303635',
+        'dark-on-surface': '#DFE3E2',
+        'dark-surface-variant': '#3D4948',
+        'dark-on-surface-variant': '#BCC9C7',
+        'dark-outline': '#879392',
+        'dark-outline-variant': '#3D4948',
+        'dark-inverse-surface': '#DFE3E2',
+        'dark-inverse-on-surface': '#2C3131',
+        'dark-inverse-primary': '#006A65',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Noto Sans Kannada"', 'sans-serif'],
+        'title': ['"Noto Sans Kannada"', 'sans-serif'],
+        'body': ['"Noto Sans Kannada"', 'sans-serif'],
+        'label': ['"Noto Sans Kannada"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Noto+Sans+Kannada:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-light-surface flex flex-col pb-24">
+
+    <!-- Top App Header (Shell Parity with Home) -->
+    <header class="sticky top-0 z-20 bg-light-surface px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div class="w-11 h-11 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">school</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface leading-tight">
+            ರಾಜ್ ನೆಟ್ ಸೆಂಟರ್
+          </h1>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+            ದೈನಂದಿನ &amp; ವಾರದ ಪರೀಕ್ಷಾ ಪೋರ್ಟಲ್
+          </p>
+        </div>
+      </div>
+
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="ಸಹಾಯ ಮತ್ತು ಮಾಹಿತಿ" onclick="showToast(&#39;ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ 1 ಅಂಕ. ತಪ್ಪು ಉತ್ತರಕ್ಕೆ ಋಣಾತ್ಮಕ ಅಂಕವಿಲ್ಲ.&#39;)" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">support_agent</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin flex flex-col gap-gutter-xl">
+
+      <!-- Mode Switcher: Daily vs Weekly -->
+      <section aria-label="ಪರೀಕ್ಷಾ ಪ್ರಕಾರ ಆಯ್ಕೆ" class="flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-2 rounded-full bg-light-surface-container p-gutter-xs gap-gutter-xs" role="tablist" aria-label="ದೈನಂದಿನ ಮತ್ತು ವಾರದ ಪರೀಕ್ಷೆ">
+          <button id="portal-tab-daily" type="button" role="tab" aria-selected="true" onclick="switchPortalMode(&#39;daily&#39;)" class="rounded-full bg-light-primary text-light-on-primary py-gutter-sm px-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">ದೈನಂದಿನ ಪರೀಕ್ಷೆ</span>
+          </button>
+          <button id="portal-tab-weekly" type="button" role="tab" aria-selected="false" onclick="switchPortalMode(&#39;weekly&#39;)" class="rounded-full text-light-on-surface-variant py-gutter-sm px-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-light-on-surface">
+            <span data-design-text-token="label-lg">ವಾರದ ಪರೀಕ್ಷೆ</span>
+          </button>
+        </div>
+
+        <!-- Exam Category Chips -->
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="ಪರೀಕ್ಷಾ ವರ್ಗ">
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" onclick="selectExamFilter(&#39;all&#39;, this)" class="exam-chip inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">ಎಲ್ಲಾ</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" onclick="selectExamFilter(&#39;HSTR&#39;, this)" class="exam-chip inline-flex items-center justify-center rounded-full bg-light-surface-container text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+            <span data-design-text-token="label-md">HSTR</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" onclick="selectExamFilter(&#39;FDA&#39;, this)" class="exam-chip inline-flex items-center justify-center rounded-full bg-light-surface-container text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+            <span data-design-text-token="label-md">FDA</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" onclick="selectExamFilter(&#39;SDA&#39;, this)" class="exam-chip inline-flex items-center justify-center rounded-full bg-light-surface-container text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+            <span data-design-text-token="label-md">SDA</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Live Interactive Quiz Player -->
+      <section aria-label="ಲೈವ್ ಪರೀಕ್ಷೆ" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <h2 id="quiz-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+              ದೈನಂದಿನ ಪರೀಕ್ಷೆ • ಸೆಟ್ 14
+            </h2>
+            <span id="quiz-subtitle" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+              HSTR &amp; FDA/SDA ಸಾಮಾನ್ಯ ಜ್ಞಾನ
+            </span>
+          </div>
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest px-gutter-md py-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-light-tertiary" aria-hidden="true">timer</span>
+            <span id="quiz-timer" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">
+              19:45
+            </span>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <!-- COMPONENT: card-action -->
+        <article id="quiz-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span id="question-counter" data-design-text-token="label-md" class="font-label text-label-md text-light-primary bg-light-surface-variant px-gutter-md py-gutter-xs rounded-full tabular-nums">
+              ಪ್ರಶ್ನೆ 1 / 5
+            </span>
+            <span id="question-tag" data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">
+              FDA / SDA
+            </span>
+          </header>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full rounded-full bg-light-primary transition-transform duration-state-change ease-state-change" style="width: 20%;"></div>
+          </div>
+
+          <!-- Question Text -->
+          <div>
+            <h3 id="question-text" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface text-pretty">
+              ಕರ್ನಾಟಕ ಏಕೀಕರಣ ಚಳುವಳಿಯ ಪಿತಾಮಹ ಎಂದು ಯಾರನ್ನು ಕರೆಯಲಾಗುತ್ತದೆ?
+            </h3>
+          </div>
+
+          <!-- Options List -->
+          <div id="options-container" class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="ಉತ್ತರ ಆಯ್ಕೆಗಳು">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Action Footer -->
+          <footer class="flex items-center justify-between gap-gutter-md pt-gutter-xs">
+            <button id="btn-prev" type="button" onclick="prevQuestion()" disabled class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-md disabled:bg-light-surface-container-low disabled:text-light-on-surface-variant disabled:cursor-not-allowed">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-md">ಹಿಂದಿನದು</span>
+            </button>
+
+            <button id="btn-next" type="button" onclick="nextQuestion()" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+              <span id="btn-next-label" data-design-text-token="label-lg">ಮುಂದಿನದು</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Result Summary Card (Hidden until submitted) -->
+        <article id="result-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="hidden w-full rounded-xl bg-light-primary text-light-on-primary p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary-container">
+                ಪರೀಕ್ಷಾ ಫಲಿತಾಂಶ
+              </span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary">
+                ಅಭಿನಂದನೆಗಳು!
+              </h3>
+            </div>
+            <span id="result-score-badge" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-primary tabular-nums">
+              4/5
+            </span>
+          </header>
+          <div>
+            <p id="result-summary-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container">
+              ನಿಮ್ಮ ನಿಖರತೆ: 80% • ಉತ್ತಮ ಪ್ರಯತ್ನ!
+            </p>
+          </div>
+          <footer class="flex items-center justify-end">
+            <button type="button" onclick="resetQuiz()" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary px-gutter-xl py-gutter-sm font-label text-label-lg">
+              <span data-design-text-token="label-lg">ಮತ್ತೆ ಬರೆಯಿರಿ</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Weekly Test & Recent Sets Schedule -->
+      <section aria-label="ಮುಂಬರುವ ಮತ್ತು ಹಳೆಯ ಪರೀಕ್ಷೆಗಳು" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+            ವಾರದ &amp; ಹಳೆಯ ಪರೀಕ್ಷೆಗಳು
+          </h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary tabular-nums">
+            3 ಸೆಟ್‌ಗಳು
+          </span>
+        </div>
+
+        <!-- Weekly Test Highlight -->
+        <article data-exam="HSTR FDA SDA" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="test-schedule-card rounded-xl bg-light-secondary text-light-on-secondary p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-secondary">
+              ವಾರದ ಮಹಾ ಪರೀಕ್ಷೆ • ಭಾನುವಾರ
+            </span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-secondary tabular-nums">
+              100 Qs
+            </span>
+          </div>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-secondary">
+            HSTR, FDA &amp; SDA ಪೂರ್ಣ ಪಠ್ಯಕ್ರಮ
+          </h3>
+          <div class="flex items-center justify-between gap-gutter-md pt-gutter-xs">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-secondary tabular-nums">
+              ಬೆಳಿಗ್ಗೆ 10:00 • 90 ನಿಮಿಷ
+            </span>
+            <button type="button" onclick="showToast(&#39;ವಾರದ ಮಹಾ ಪರೀಕ್ಷೆಗೆ ನಿಮ್ಮ ಹೆಸರು ನೋಂದಾಯಿಸಲಾಗಿದೆ!&#39;)" class="inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-secondary px-gutter-lg py-gutter-xs font-label text-label-md">
+              <span data-design-text-token="label-md">ನೋಂದಾಯಿಸಿ</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Recent Daily Sets -->
+        <div class="flex flex-col gap-gutter-sm">
+          <article data-exam="FDA SDA" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="test-schedule-card rounded-xl bg-light-surface-container-lowest p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">
+                FDA / SDA • ಸೆಟ್ 13
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                ಭಾರತೀಯ ಸಂವಿಧಾನ &amp; ಪಂಚಾಯತ್ ರಾಜ್
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">
+                25 ಪ್ರಶ್ನೆಗಳು • 20 ನಿಮಿಷ
+              </p>
+            </div>
+            <button type="button" onclick="loadSampleSet(&#39;ಭಾರತೀಯ ಸಂವಿಧಾನ • ಸೆಟ್ 13&#39;)" class="inline-flex items-center justify-center rounded-full bg-light-surface-container text-light-primary px-gutter-md py-gutter-sm font-label text-label-md shrink-0 hover:bg-light-surface-container-high">
+              <span data-design-text-token="label-md">ಬರೆಯಿರಿ</span>
+            </button>
+          </article>
+
+          <article data-exam="HSTR" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="test-schedule-card rounded-xl bg-light-surface-container-lowest p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">
+                HSTR • ಸೆಟ್ 12
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                ಬೋಧನಾ ವಿಧಾನ &amp; ಶೈಕ್ಷಣಿಕ ಮನೋವಿಜ್ಞಾನ
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">
+                25 ಪ್ರಶ್ನೆಗಳು • 20 ನಿಮಿಷ
+              </p>
+            </div>
+            <button type="button" onclick="loadSampleSet(&#39;HSTR ಬೋಧನಾ ವಿಧಾನ • ಸೆಟ್ 12&#39;)" class="inline-flex items-center justify-center rounded-full bg-light-surface-container text-light-primary px-gutter-md py-gutter-sm font-label text-label-md shrink-0 hover:bg-light-surface-container-high">
+              <span data-design-text-token="label-md">ಬರೆಯಿರಿ</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Toast Feedback -->
+    <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-30 w-[358px] rounded-xl bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <span id="toast-message" data-design-text-token="body-md" class="font-body text-body-md"></span>
+    </div>
+
+    <!-- Bottom Navigation Bar (Shell Parity: Home, Study/Tests active, Services) -->
+    <nav aria-label="ಮುಖ್ಯ ನ್ಯಾವಿಗೇಷನ್" class="fixed bottom-0 left-1/2 -translate-x-1/2 z-20 w-full max-w-[390px] bg-light-surface-container-lowest px-gutter-lg py-gutter-sm grid grid-cols-3 gap-gutter-sm">
+      <a href="../home/RajNetCenterHome.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">ಹೋಮ್</span>
+      </a>
+      <a href="#" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-lg text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_stories</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">ಅಧ್ಯಯನ</span>
+      </a>
+      <a href="../home/RajNetCenterHome.html#services-section" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">manufacturing</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">ಸೇವೆಗಳು</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    const questions = [
+      {
+        tag: 'FDA / SDA',
+        text: 'ಕರ್ನಾಟಕ ಏಕೀಕರಣ ಚಳುವಳಿಯ ಪಿತಾಮಹ ಎಂದು ಯಾರನ್ನು ಕರೆಯಲಾಗುತ್ತದೆ?',
+        options: ['ಆಲೂರು ವೆಂಕಟರಾಯರು', 'ಕುವೆಂಪು', 'ಡಿ.ವಿ. ಗುಂಡಪ್ಪ', 'ಶಿವರಾಮ ಕಾರಂತ'],
+        correct: 0
+      },
+      {
+        tag: 'HSTR',
+        text: 'ಮಕ್ಕಳಲ್ಲಿ ಕಲಿಕೆಯ ಹಂತಗಳನ್ನು ಪ್ರತಿಪಾದಿಸಿದ ಪ್ರಮುಖ ಮನೋವಿಜ್ಞಾನಿ ಯಾರು?',
+        options: ['ಐಸಾಕ್ ನ್ಯೂಟನ್', 'ಜೀನ್ ಪಿಯಾಜೆ', 'ಆಲ್ಬರ್ಟ್ ಐನ್‌ಸ್ಟೀನ್', 'ಗ್ರಹಾಂ ಬೆಲ್'],
+        correct: 1
+      },
+      {
+        tag: 'FDA / SDA',
+        text: 'ಭಾರತೀಯ ಸಂವಿಧಾನದ ಯಾವ ವಿಧಿಯು ಅಸ್ಪೃಶ್ಯತೆ ನಿವಾರಣೆಯನ್ನು ತಿಳಿಸುತ್ತದೆ?',
+        options: ['ವಿಧಿ 14', 'ವಿಧಿ 17', 'ವಿಧಿ 21', 'ವಿಧಿ 32'],
+        correct: 1
+      },
+      {
+        tag: 'HSTR',
+        text: 'ಕನ್ನಡದ ಪ್ರಥಮ ಉಪಲಬ್ಧ ಗ್ರಂಥ "ಕವಿರಾಜಮಾರ್ಗ" ಯಾರ ಆಸ್ಥಾನದಲ್ಲಿ ರಚಿತವಾಯಿತು?',
+        options: ['ಪುಲಿಕೇಶಿ II', 'ಅಮೋಘವರ್ಷ ನೃಪತುಂಗ', 'ಕೃಷ್ಣದೇವರಾಯ', 'ಮಯೂರಶರ್ಮ'],
+        correct: 1
+      },
+      {
+        tag: 'SDA',
+        text: 'ಕರ್ನಾಟಕದ ಅತಿ ಉದ್ದವಾದ ನದಿ ಯಾವುದು?',
+        options: ['ಕಾವೇರಿ', 'ತುಂಗಭದ್ರಾ', 'ಕೃಷ್ಣಾ', 'ಶರಾವತಿ'],
+        correct: 2
+      }
+    ];
+
+    let currentIdx = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+
+    function renderQuestion() {
+      const q = questions[currentIdx];
+      document.getElementById('question-counter').textContent = 'ಪ್ರಶ್ನೆ ' + (currentIdx + 1) + ' / ' + questions.length;
+      document.getElementById('question-tag').textContent = q.tag;
+      document.getElementById('question-text').textContent = q.text;
+      document.getElementById('quiz-progress-bar').style.width = (((currentIdx + 1) / questions.length) * 100) + '%';
+
+      const container = document.getElementById('options-container');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach(function (opt, idx) {
+        const isSelected = userAnswers[currentIdx] === idx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+        btn.onclick = function () { selectOption(idx); };
+        btn.className = isSelected
+          ? 'w-full rounded-lg bg-light-primary text-light-on-primary px-gutter-md py-gutter-md flex items-center gap-gutter-md text-left transition-colors duration-state-change ease-state-change'
+          : 'w-full rounded-lg bg-light-surface-container-low text-light-on-surface px-gutter-md py-gutter-md flex items-center gap-gutter-md text-left transition-colors duration-state-change ease-state-change hover:bg-light-surface-container';
+
+        const badge = document.createElement('span');
+        badge.setAttribute('data-design-text-token', 'mono-md');
+        badge.className = isSelected
+          ? 'w-7 h-7 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-md flex items-center justify-center shrink-0'
+          : 'w-7 h-7 rounded-full bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md flex items-center justify-center shrink-0';
+        badge.textContent = letters[idx];
+
+        const label = document.createElement('span');
+        label.setAttribute('data-design-text-token', 'body-md');
+        label.className = 'font-body text-body-md';
+        label.textContent = opt;
+
+        btn.appendChild(badge);
+        btn.appendChild(label);
+        container.appendChild(btn);
+      });
+
+      document.getElementById('btn-prev').disabled = currentIdx === 0;
+      document.getElementById('btn-next-label').textContent =
+        currentIdx === questions.length - 1 ? 'ಪರೀಕ್ಷೆ ಮುಗಿಸಿ' : 'ಮುಂದಿನದು';
+    }
+
+    function selectOption(idx) {
+      userAnswers[currentIdx] = idx;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIdx < questions.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        submitQuiz();
+      }
+    }
+
+    function submitQuiz() {
+      let score = 0;
+      questions.forEach(function (q, i) {
+        if (userAnswers[i] === q.correct) score++;
+      });
+      const pct = Math.round((score / questions.length) * 100);
+      document.getElementById('quiz-card').classList.add('hidden');
+      document.getElementById('result-card').classList.remove('hidden');
+      document.getElementById('result-score-badge').textContent = score + '/' + questions.length;
+      document.getElementById('result-summary-text').textContent = 'ನಿಮ್ಮ ನಿಖರತೆ: ' + pct + '% • ಸರಿ ಉತ್ತರಗಳೊಂದಿಗೆ ಅಭ್ಯಾಸ ಮುಂದುವರಿಸಿ.';
+    }
+
+    function resetQuiz() {
+      currentIdx = 0;
+      userAnswers = new Array(questions.length).fill(null);
+      document.getElementById('result-card').classList.add('hidden');
+      document.getElementById('quiz-card').classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function switchPortalMode(mode) {
+      const tabDaily = document.getElementById('portal-tab-daily');
+      const tabWeekly = document.getElementById('portal-tab-weekly');
+      const title = document.getElementById('quiz-title');
+      const subtitle = document.getElementById('quiz-subtitle');
+      const timer = document.getElementById('quiz-timer');
+
+      if (mode === 'daily') {
+        tabDaily.className = 'rounded-full bg-light-primary text-light-on-primary py-gutter-sm px-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change';
+        tabWeekly.className = 'rounded-full text-light-on-surface-variant py-gutter-sm px-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-light-on-surface';
+        tabDaily.setAttribute('aria-selected', 'true');
+        tabWeekly.setAttribute('aria-selected', 'false');
+        title.textContent = 'ದೈನಂದಿನ ಪರೀಕ್ಷೆ • ಸೆಟ್ 14';
+        subtitle.textContent = 'HSTR & FDA/SDA ಸಾಮಾನ್ಯ ಜ್ಞಾನ';
+        timer.textContent = '19:45';
+      } else {
+        tabWeekly.className = 'rounded-full bg-light-secondary text-light-on-secondary py-gutter-sm px-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change';
+        tabDaily.className = 'rounded-full text-light-on-surface-variant py-gutter-sm px-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-light-on-surface';
+        tabWeekly.setAttribute('aria-selected', 'true');
+        tabDaily.setAttribute('aria-selected', 'false');
+        title.textContent = 'ವಾರದ ಮಹಾ ಪರೀಕ್ಷೆ • ಮಾದರಿ';
+        subtitle.textContent = 'ಪೂರ್ಣ ಪಠ್ಯಕ್ರಮ ಅಭ್ಯಾಸ ಪರೀಕ್ಷೆ';
+        timer.textContent = '89:50';
+      }
+      resetQuiz();
+    }
+
+    function selectExamFilter(exam, btn) {
+      const chips = document.querySelectorAll('.exam-chip');
+      chips.forEach(function (c) {
+        c.setAttribute('aria-pressed', 'false');
+        c.className = 'exam-chip inline-flex items-center justify-center rounded-full bg-light-surface-container text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high';
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.className = 'exam-chip inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change';
+
+      const cards = document.querySelectorAll('.test-schedule-card');
+      cards.forEach(function (card) {
+        const exams = card.getAttribute('data-exam') || '';
+        if (exam === 'all' || exams.indexOf(exam) !== -1) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function loadSampleSet(name) {
+      document.getElementById('quiz-title').textContent = name;
+      resetQuiz();
+      showToast(name + ' ಪರೀಕ್ಷೆ ಲೋಡ್ ಆಗಿದೆ!');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        banner.classList.add('hidden');
+      }, 2800);
+    }
+
+    renderQuestion();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,255 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net — default deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Global Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'brajdeshi@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // 3. Entity Validation Blueprints (synchronized with firebase-blueprint.json)
+    function isValidNote(data) {
+      return data.keys().hasAll([
+        'exam', 'title', 'description', 'previewContent',
+        'pages', 'sizeLabel', 'noteType', 'visibility', 'authorId', 'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'exam', 'title', 'description', 'previewContent',
+        'pages', 'sizeLabel', 'noteType', 'fileName', 'visibility', 'authorId', 'createdAt'
+      ]) &&
+      data.exam is string && data.exam.size() <= 40 &&
+      data.exam in ['HSTR', 'FDA / SDA', 'ನವೋದಯ', 'ಮೊರಾರ್ಜಿ ದೇಸಾಯಿ'] &&
+      data.title is string && data.title.size() >= 2 && data.title.size() <= 140 &&
+      data.description is string && data.description.size() <= 300 &&
+      data.previewContent is string && data.previewContent.size() <= 1500 &&
+      data.pages is int && data.pages >= 1 && data.pages <= 2000 &&
+      data.sizeLabel is string && data.sizeLabel.size() >= 1 && data.sizeLabel.size() <= 24 &&
+      data.noteType is string && data.noteType.size() <= 40 &&
+      data.noteType in ['ಸಂಪೂರ್ಣ ನೋಟ್ಸ್', 'ಪ್ರಶ್ನೆಪತ್ರಿಕೆ'] &&
+      (!('fileName' in data) || (data.fileName is string && data.fileName.size() <= 160)) &&
+      data.visibility == 'public' &&
+      data.authorId is string && isValidId(data.authorId) &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidExamResult(data) {
+      return data.keys().hasAll([
+        'examType', 'examTag', 'title', 'topScore',
+        'totalStudents', 'topperName', 'visibility', 'authorId', 'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'examType', 'examTag', 'title', 'topScore',
+        'totalStudents', 'topperName', 'visibility', 'authorId', 'createdAt'
+      ]) &&
+      data.examType is string && data.examType.size() <= 50 &&
+      data.examType in ['ದೈನಂದಿನ ಪರೀಕ್ಷೆ', 'ವಾರದ ಮಹಾ ಪರೀಕ್ಷೆ', 'ನವೋದಯ / ಮೊರಾರ್ಜಿ'] &&
+      data.examTag is string && data.examTag.size() <= 24 &&
+      data.examTag in ['HSTR', 'FDA', 'Navodaya', 'HSTR FDA'] &&
+      data.title is string && data.title.size() >= 2 && data.title.size() <= 140 &&
+      data.topScore is string && data.topScore.size() >= 1 && data.topScore.size() <= 24 &&
+      data.totalStudents is int && data.totalStudents >= 1 && data.totalStudents <= 100000 &&
+      data.topperName is string && data.topperName.size() >= 2 && data.topperName.size() <= 100 &&
+      data.visibility == 'public' &&
+      data.authorId is string && isValidId(data.authorId) &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'createdAt']) &&
+      data.keys().hasOnly(['uid', 'displayName', 'role', 'createdAt']) &&
+      data.uid is string && isValidId(data.uid) &&
+      data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+      data.role == 'student' &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidUserBookmark(data) {
+      return data.keys().hasAll(['noteId', 'userId', 'createdAt']) &&
+      data.keys().hasOnly(['noteId', 'userId', 'createdAt']) &&
+      data.noteId is string && isValidId(data.noteId) &&
+      data.userId is string && isValidId(data.userId) &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidTestAttempt(data) {
+      return data.keys().hasAll(['userId', 'testTitle', 'mode', 'score', 'total', 'accuracy', 'createdAt']) &&
+      data.keys().hasOnly(['userId', 'testTitle', 'mode', 'score', 'total', 'accuracy', 'createdAt']) &&
+      data.userId is string && isValidId(data.userId) &&
+      data.testTitle is string && data.testTitle.size() >= 2 && data.testTitle.size() <= 140 &&
+      data.mode is string && data.mode in ['daily', 'weekly'] &&
+      data.score is int && data.score >= 0 && data.score <= 500 &&
+      data.total is int && data.total >= 1 && data.total <= 500 &&
+      data.score <= data.total &&
+      data.accuracy is int && data.accuracy >= 0 && data.accuracy <= 100 &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidServiceRequest(data) {
+      return data.keys().hasAll(['userId', 'serviceId', 'serviceTitle', 'applicantName', 'status', 'createdAt']) &&
+      data.keys().hasOnly(['userId', 'serviceId', 'serviceTitle', 'applicantName', 'notes', 'status', 'createdAt']) &&
+      data.userId is string && isValidId(data.userId) &&
+      data.serviceId is string && data.serviceId.size() >= 1 && data.serviceId.size() <= 64 && data.serviceId.matches('^[a-zA-Z0-9_\\-]+$') &&
+      data.serviceTitle is string && data.serviceTitle.size() >= 2 && data.serviceTitle.size() <= 140 &&
+      data.applicantName is string && data.applicantName.size() >= 2 && data.applicantName.size() <= 100 &&
+      (!('notes' in data) || (data.notes is string && data.notes.size() <= 300)) &&
+      data.status is string && data.status in ['pending', 'in_progress', 'completed'] &&
+      data.createdAt is timestamp;
+    }
+
+    // 4. Collection Rules
+
+    // Admins registry (read-only for self, never client-writable)
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && request.auth.uid == adminId;
+      allow list, create, update, delete: if false;
+    }
+
+    // Public Study Notes Catalog
+    match /notes/{noteId} {
+      allow get: if isValidId(noteId) && (existing().visibility == 'public' || isAdmin());
+      allow list: if existing().visibility == 'public' || isAdmin();
+      allow create: if isVerifiedUser() &&
+        isValidId(noteId) &&
+        isValidNote(incoming()) &&
+        incoming().authorId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+      allow update: if isVerifiedUser() &&
+        isValidId(noteId) &&
+        isValidNote(incoming()) &&
+        incoming().authorId == existing().authorId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['exam', 'title', 'description', 'previewContent', 'pages', 'sizeLabel', 'noteType', 'fileName']) &&
+        isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(noteId) && isAdmin();
+    }
+
+    // Public Exam Results & Rank Board Entries
+    match /results/{resultId} {
+      allow get: if isValidId(resultId) && (existing().visibility == 'public' || isAdmin());
+      allow list: if existing().visibility == 'public' || isAdmin();
+      allow create: if isVerifiedUser() &&
+        isValidId(resultId) &&
+        isValidExamResult(incoming()) &&
+        incoming().authorId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+      allow update: if isVerifiedUser() &&
+        isValidId(resultId) &&
+        isValidExamResult(incoming()) &&
+        incoming().authorId == existing().authorId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['examType', 'examTag', 'title', 'topScore', 'totalStudents', 'topperName']) &&
+        isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(resultId) && isAdmin();
+    }
+
+    // Service Requests (Scoped to owner & admin)
+    match /serviceRequests/{requestId} {
+      allow get: if isSignedIn() && isValidId(requestId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() &&
+        isValidId(requestId) &&
+        isValidServiceRequest(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(requestId) &&
+        isValidServiceRequest(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes'])) ||
+          (existing().userId == request.auth.uid &&
+            existing().status == 'pending' &&
+            incoming().status == 'pending' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['notes']))
+        );
+      allow delete: if isSignedIn() && isValidId(requestId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    // User Profiles & Personal Subcollections
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if false;
+      allow create: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().role == existing().role &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName']);
+      allow delete: if false;
+
+      // Bookmarked Notes Subcollection
+      match /bookmarks/{noteId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(noteId) && isOwner(userId);
+        allow list: if isSignedIn() && isValidId(userId) && isOwner(userId) && existing().userId == request.auth.uid;
+        allow create: if isVerifiedUser() &&
+          isValidId(userId) &&
+          isValidId(noteId) &&
+          isOwner(userId) &&
+          isValidUserBookmark(incoming()) &&
+          incoming().userId == request.auth.uid &&
+          incoming().noteId == noteId &&
+          incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isSignedIn() && isValidId(userId) && isValidId(noteId) && isOwner(userId);
+      }
+
+      // Practice Test Attempts Subcollection
+      match /testAttempts/{attemptId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(attemptId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && isValidId(userId) && ((isOwner(userId) && existing().userId == request.auth.uid) || isAdmin());
+        allow create: if isVerifiedUser() &&
+          isValidId(userId) &&
+          isValidId(attemptId) &&
+          isOwner(userId) &&
+          isValidTestAttempt(incoming()) &&
+          incoming().userId == request.auth.uid &&
+          incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isSignedIn() && isValidId(userId) && isValidId(attemptId) && (isOwner(userId) || isAdmin());
+      }
+    }
+  }
+}

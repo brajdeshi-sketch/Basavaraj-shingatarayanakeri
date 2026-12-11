@@ -1,0 +1,6 @@
+{
+  "name": "ರಾಜ್ ನೆಟ್ ಸೆಂಟರ್ — Raj Net Center",
+  "description": "ವಿದ್ಯಾರ್ಥಿಗಳ ಅಧ್ಯಯನ, HSTR/FDA/SDA ಪರೀಕ್ಷಾ ನೋಟ್ಸ್, ದೈನಂದಿನ & ವಾರದ ಅಭ್ಯಾಸ ಪರೀಕ್ಷೆ, ರ್ಯಾಂಕ್ ಪಟ್ಟಿ ಹಾಗೂ ಡಿಜಿಟಲ್ ಸೇವಾ ಕೇಂದ್ರ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

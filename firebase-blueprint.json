@@ -1,0 +1,262 @@
+{
+  "entities": {
+    "Note": {
+      "title": "Note",
+      "description": "Published exam study note or PDF resource for HSTR, FDA, SDA, Navodaya, or Morarji Desai exams.",
+      "type": "object",
+      "properties": {
+        "exam": {
+          "type": "string",
+          "enum": ["HSTR", "FDA / SDA", "ನವೋದಯ", "ಮೊರಾರ್ಜಿ ದೇಸಾಯಿ"],
+          "maxLength": 40
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "previewContent": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "pages": {
+          "type": "integer"
+        },
+        "sizeLabel": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "noteType": {
+          "type": "string",
+          "enum": ["ಸಂಪೂರ್ಣ ನೋಟ್ಸ್", "ಪ್ರಶ್ನೆಪತ್ರಿಕೆ"],
+          "maxLength": 40
+        },
+        "fileName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "maxLength": 16
+        },
+        "authorId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["exam", "title", "description", "previewContent", "pages", "sizeLabel", "noteType", "visibility", "authorId", "createdAt"]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Published exam result and topper entry displayed on the Rank Board and Admin panel.",
+      "type": "object",
+      "properties": {
+        "examType": {
+          "type": "string",
+          "enum": ["ದೈನಂದಿನ ಪರೀಕ್ಷೆ", "ವಾರದ ಮಹಾ ಪರೀಕ್ಷೆ", "ನವೋದಯ / ಮೊರಾರ್ಜಿ"],
+          "maxLength": 50
+        },
+        "examTag": {
+          "type": "string",
+          "enum": ["HSTR", "FDA", "Navodaya", "HSTR FDA"],
+          "maxLength": 24
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "topScore": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "totalStudents": {
+          "type": "integer"
+        },
+        "topperName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "maxLength": 16
+        },
+        "authorId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["examType", "examTag", "title", "topScore", "totalStudents", "topperName", "visibility", "authorId", "createdAt"]
+    },
+    "UserBookmark": {
+      "title": "UserBookmark",
+      "description": "A user's bookmarked study note reference.",
+      "type": "object",
+      "properties": {
+        "noteId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["noteId", "userId", "createdAt"]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "A student's completed daily or weekly practice test attempt.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "testTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["daily", "weekly"],
+          "maxLength": 16
+        },
+        "score": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "accuracy": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "testTitle", "mode", "score", "total", "accuracy", "createdAt"]
+    },
+    "ServiceRequest": {
+      "title": "ServiceRequest",
+      "description": "A student or citizen request submitted for a Raj Net Center digital service.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "serviceId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "serviceTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "applicantName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "in_progress", "completed"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "serviceId", "serviceTitle", "applicantName", "status", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile document isolated to owner and admin.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/Note" },
+      "description": "Publicly readable exam study notes published by Raj Net Center admins."
+    },
+    "/results/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Publicly readable exam results and rank board topper entries published by admins."
+    },
+    "/serviceRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ServiceRequest" },
+      "description": "Digital center service requests scoped to the requesting user and admins."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student user profiles accessible only by the owner or admin."
+    },
+    "/users/{userId}/bookmarks/{noteId}": {
+      "schema": { "$ref": "#/entities/UserBookmark" },
+      "description": "Per-user saved study note bookmarks."
+    },
+    "/users/{userId}/testAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/TestAttempt" },
+      "description": "Per-user completed practice test attempts and score history."
+    }
+  }
+}
